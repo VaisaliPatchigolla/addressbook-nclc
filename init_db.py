@@ -45,6 +45,7 @@ def init_database():
                 instagram_link VARCHAR(500),
                 linkedin_link VARCHAR(500),
                 nickname VARCHAR(100),
+                notes TEXT,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
@@ -94,20 +95,20 @@ def init_database():
         cur.execute("""
             INSERT INTO addresses (user_id, full_name, phone, email, company, department, job_title, 
                                   street, city, state, zip, country, facebook_link, instagram_link, 
-                                  linkedin_link, nickname)
+                                  linkedin_link, nickname, notes)
             VALUES 
                 (%s, 'Jane Smith', '555-0101', 'jane.smith@example.com', 'Tech Corp', 'Engineering', 
                  'Senior Developer', '123 Main St', 'San Francisco', 'CA', '94102', 'USA',
                  'https://facebook.com/janesmith', 'https://instagram.com/janesmith', 
-                 'https://linkedin.com/in/janesmith', 'Janey'),
+                 'https://linkedin.com/in/janesmith', 'Janey', 'Met at tech conference 2024'),
                 (%s, 'Bob Johnson', '555-0102', 'bob.johnson@example.com', 'Design Studio', 'Creative', 
                  'Art Director', '456 Oak Ave', 'New York', 'NY', '10001', 'USA',
                  'https://facebook.com/bobjohnson', 'https://instagram.com/bobjohnson', 
-                 'https://linkedin.com/in/bobjohnson', 'Bobby'),
+                 'https://linkedin.com/in/bobjohnson', 'Bobby', 'College roommate, loves photography'),
                 (%s, 'Alice Williams', '555-0103', 'alice.williams@example.com', 'Marketing Inc', 'Sales', 
                  'Sales Manager', '789 Pine Rd', 'Austin', 'TX', '78701', 'USA',
                  'https://facebook.com/alicewilliams', 'https://instagram.com/alicewilliams', 
-                 'https://linkedin.com/in/alicewilliams', 'Ali')
+                 'https://linkedin.com/in/alicewilliams', 'Ali', 'Business contact from Austin summit')
         """, (user_id, user_id, user_id))
         
         cur.execute("SELECT address_id FROM addresses LIMIT 3")

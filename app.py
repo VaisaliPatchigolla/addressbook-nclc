@@ -216,6 +216,7 @@ def add_address():
         instagram_link = request.form.get('instagram_link', '').strip()
         linkedin_link = request.form.get('linkedin_link', '').strip()
         nickname = request.form.get('nickname', '').strip()
+        notes = request.form.get('notes', '').strip()
         group_ids = request.form.getlist('groups')
         
         if not full_name:
@@ -229,12 +230,12 @@ def add_address():
             cur.execute("""
                 INSERT INTO addresses (user_id, full_name, phone, email, company, department, 
                                       job_title, street, city, state, zip, country, 
-                                      facebook_link, instagram_link, linkedin_link, nickname)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                      facebook_link, instagram_link, linkedin_link, nickname, notes)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING address_id
             """, (session['user_id'], full_name, phone, email, company, department, 
                   job_title, street, city, state, zip_code, country, 
-                  facebook_link, instagram_link, linkedin_link, nickname))
+                  facebook_link, instagram_link, linkedin_link, nickname, notes))
             
             address_id = cur.fetchone()['address_id']
             
@@ -304,6 +305,7 @@ def edit_address(address_id):
             instagram_link = request.form.get('instagram_link', '').strip()
             linkedin_link = request.form.get('linkedin_link', '').strip()
             nickname = request.form.get('nickname', '').strip()
+            notes = request.form.get('notes', '').strip()
             group_ids = request.form.getlist('groups')
             
             if not full_name:
@@ -315,12 +317,12 @@ def edit_address(address_id):
                 SET full_name = %s, phone = %s, email = %s, company = %s, 
                     department = %s, job_title = %s, street = %s, city = %s, 
                     state = %s, zip = %s, country = %s, facebook_link = %s, 
-                    instagram_link = %s, linkedin_link = %s, nickname = %s,
+                    instagram_link = %s, linkedin_link = %s, nickname = %s, notes = %s,
                     updated_at = %s
                 WHERE address_id = %s
             """, (full_name, phone, email, company, department, job_title, 
                   street, city, state, zip_code, country, facebook_link, 
-                  instagram_link, linkedin_link, nickname, datetime.now(), address_id))
+                  instagram_link, linkedin_link, nickname, notes, datetime.now(), address_id))
             
             cur.execute("DELETE FROM address_to_groups WHERE address_id = %s", (address_id,))
             
