@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Assign Groups - Address Book{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4><i class="bi bi-arrow-left-right"></i> Assign Address to Groups</h4>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('assign_group') }}" class="mb-4">
+                    <div class="mb-3">
+                        <label for="address_id" class="form-label">Select Address</label>
+                        <select class="form-select" id="address_id" name="address_id" onchange="this.form.submit()">
+                            <option value="">-- Choose an address --</option>
+                            {% for address in addresses %}
+                            <option value="{{ address.address_id }}" 
+                                    {% if selected_address and selected_address|int == address.address_id %}selected{% endif %}>
+                                {{ address.full_name }}
+                                {% if address.company %} - {{ address.company }}{% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </form>
+
+                {% if selected_address %}
+                <form method="POST" action="{{ url_for('assign_group') }}">
+                    <input type="hidden" name="address_id" value="{{ selected_address }}">
+                    
+                    <h5 class="mb-3">Assign to Groups:</h5>
+                    
+                    {% if groups %}
+                    <div class="mb-3">
+                        {% for group in groups %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="groups" 
+                                   value="{{ group.group_id }}" id="group{{ group.group_id }}"
+                                   {% if group.group_id in assigned_groups %}checked{% endif %}>
+                            <label class="form-check-label" for="group{{ group.group_id }}">
+                                <strong>{{ group.group_name }}</strong>
+                                {% if group.description %}
+                                <br><small class="text-muted ms-3">{{ group.description }}</small>
+                                {% endif %}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-save"></i> Save Group Assignments
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> No groups available. Please create groups first.
+                    </div>
+                    {% endif %}
+                </form>
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Please select an address to assign groups.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
